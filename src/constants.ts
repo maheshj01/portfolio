@@ -1,3 +1,4 @@
+import ifoldMacBanner from './assets/img/ifold-mac.png';
 import epochBanner from './assets/img/epoch_frame.png';
 import omnisBanner from './assets/img/omnis.png';
 import pastelogBanner from './assets/img/Pastelog.png';
@@ -18,6 +19,14 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+        title: "ifold Mac",
+        description: "iPhone Duo's fold, for the MacBook lid you already have.",
+        technologies: ["Swift"],
+        githubLink: "https://github.com/maheshj01/ifold-mac",
+        image: ifoldMacBanner,
+        liveLink: "https://ifold-mac.vercel.app/"
+    },
     {
         title: "Epoch",
         description: "An app that helps you track important events in your life. Simply add an event, set a target date, and watch the countdown begin. 🎉",
@@ -75,3 +84,18 @@ export const projects: Project[] = [
         liveLink: "https://furdle.web.app"
     },
 ];
+
+
+export class Constants {
+    static portfolioName = "Mahesh Jamdade";
+    static title = "Senior Full-Stack Engineer";
+    static location = "Columbus, OH";
+    static email = "maheshjamdade01@gmail.com";
+    static phone = "+1 (614) 302-5456";
+    static linkedin = "https://www.linkedin.com/in/maheshjamdade/";
+    static github = "https://github.com/maheshj01";
+    static twitter = "https://twitter.com/maheshjamdade";
+    static facebook = "https://www.facebook.com/maheshjamdade";
+    static instagram = "https://www.instagram.com/maheshjamdade/";
+    static bio = "I'm a Senior Full-Stack Engineer with 4+ years of experience designing and building high-quality mobile and web applications. I enjoy solving complex problems through clean architecture, intuitive user experiences, and scalable systems that are built to last.";
+}

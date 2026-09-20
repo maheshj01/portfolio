@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import ContactForm from "./Contact";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { Constants } from "../constants";
 
 const socials = [
   { name: "GitHub", icon: FaGithub, url: "https://github.com/maheshj01" },
@@ -63,11 +64,8 @@ function Hero() {
             Delivering Polished Mobile and Web experiences.
           </p>
 
-          <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">
-            I'm a Senior Full-Stack Engineer with 4+ years of experience building
-            high-quality mobile and web applications. I enjoy turning complex problems
-            into intuitive experiences through clean architecture, polished interfaces,
-            and performant systems that scale.
+          <p className="mt-4 max-w-xxl text-[1.02rem] leading-relaxed text-[var(--ink-soft)]">
+            {Constants.bio}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">

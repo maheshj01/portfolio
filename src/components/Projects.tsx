@@ -1,7 +1,7 @@
 // src/components/Projects.tsx
 import React from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLink, FaGooglePlay, FaChrome } from "react-icons/fa6";
+import { FaGithub, FaLink, FaGooglePlay, FaChrome, FaApple } from "react-icons/fa6";
 import { ArrowUpRight } from "lucide-react";
 import { Project, projects } from "../constants";
 
@@ -22,9 +22,9 @@ const IconLink = ({ icon, href, label }: { icon: React.ReactNode; href?: string;
 };
 
 const ProjectCard: React.FC<Project> = ({
-  title, description, technologies, githubLink, liveLink, image, playstore, chromeStore,
+  title, description, technologies, githubLink, liveLink, image, playstore, chromeStore, appstore,
 }) => {
-  const primary = liveLink || githubLink || playstore || chromeStore || "#";
+  const primary = liveLink || githubLink || playstore || chromeStore || appstore || "#";
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--brand)] hover:shadow-[0_18px_40px_-24px_rgba(15,118,110,0.55)]">
@@ -67,6 +67,7 @@ const ProjectCard: React.FC<Project> = ({
           <IconLink label="Live demo" href={liveLink} icon={<FaLink className="h-[18px] w-[18px]" />} />
           <IconLink label="Play Store" href={playstore} icon={<FaGooglePlay className="h-[18px] w-[18px]" />} />
           <IconLink label="Chrome Web Store" href={chromeStore} icon={<FaChrome className="h-[18px] w-[18px]" />} />
+          <IconLink label="App Store" href={appstore} icon={<FaApple className="h-[20px] w-[20px]" />} />
         </div>
       </div>
     </div>

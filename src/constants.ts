@@ -16,6 +16,7 @@ export interface Project {
     image: string;
     playstore?: string;
     chromeStore?: string;
+    appstore?: string;
 }
 
 export const projects: Project[] = [
@@ -33,7 +34,8 @@ export const projects: Project[] = [
         technologies: ["Flutter", "Dart", "Firebase"],
         githubLink: "",
         image: epochBanner,
-        playstore: "https://play.google.com/store/apps/details?id=com.wml.epoch"
+        playstore: "https://play.google.com/store/apps/details?id=com.wml.epoch",
+        appstore: "https://apps.apple.com/us/app/epoch-life-in-dots/id6817970106"
     },
     {
         title: "Omnis AI",

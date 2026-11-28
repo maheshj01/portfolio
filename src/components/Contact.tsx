@@ -14,6 +14,27 @@ interface Status {
   info: { error: boolean; msg: string | null };
 }
 
+// Approximate (city-level) location of the sender, looked up from their IP at
+// send time. Only city/region/country are kept; the IP and coordinates are dropped.
+// Falls back to the browser's timezone if the lookup fails or is blocked.
+async function getCoarseLocation(): Promise<string> {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const res = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { city, region, country } = await res.json();
+    const place = [city, region, country].filter(Boolean).join(", ");
+    if (place) return place;
+  } catch {
+    // ignore: fall back to timezone below
+  } finally {
+    clearTimeout(timer);
+  }
+  return tz ? `Unknown (timezone: ${tz})` : "Unknown";
+}
+
 const inputClass =
   "w-full rounded-lg border border-[var(--rule-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--ink)] placeholder:text-[var(--muted)] outline-none transition-colors focus:border-[var(--brand)] disabled:opacity-60";
 
@@ -34,6 +55,8 @@ function ContactForm() {
     e.preventDefault();
     setStatus((prev) => ({ ...prev, submitting: true }));
     if (formRef.current) {
+      const locationInput = formRef.current.elements.namedItem("location") as HTMLInputElement | null;
+      if (locationInput) locationInput.value = await getCoarseLocation();
       emailjs
         .sendForm(
           process.env.REACT_APP_EMAIL_SERVICE_ID ?? "",
@@ -97,6 +120,7 @@ function ContactForm() {
           </div>
         ) : (
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+            <input type="hidden" name="location" defaultValue="" />
             <input
               type="text"
               name="name"
@@ -134,6 +158,9 @@ function ContactForm() {
             >
               {status.submitting ? "Sending…" : "Send message"}
             </button>
+            <p className="text-xs text-[var(--muted)]">
+              Your approximate location (city and country) is sent along with your message.
+            </p>
           </form>
         )}
       </motion.div>

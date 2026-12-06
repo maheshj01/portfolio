@@ -9,7 +9,7 @@ const socialLinks = [
   { name: "LinkedIn", icon: FaLinkedin, url: "https://linkedin.com/in/maheshjamdade" },
   { name: "Twitter / X", icon: FaXTwitter, url: "https://twitter.com/maheshj01" },
   { name: "LeetCode", icon: FaCode, url: "https://leetcode.com/maheshjamdade/" },
-  { name: "Stack Overflow", icon: FaStackOverflow, url: "https://stackoverflow.com/users/8253662/mahesh-jamdade" },
+  { name: "Stack Overflow", icon: FaStackOverflow, url: "https://stackoverflow.com/users/mahesh" },
   { name: "Medium", icon: FaMedium, url: "https://maheshjamdade.medium.com/" },
   { name: "Instagram", icon: FaInstagram, url: "https://www.instagram.com/maheshj01/" },
   { name: "YouTube", icon: FaYoutube, url: "https://www.youtube.com/@maheshj01" },
